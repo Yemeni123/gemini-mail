@@ -4,7 +4,7 @@ const sessions=new Map();
 const equal=(a,b)=>{const x=Buffer.from(a||''),y=Buffer.from(b||'');return x.length===y.length&&crypto.timingSafeEqual(x,y)};
 const redirect=()=>E.BASE_URL+'/gmail-connect/callback';
 const scopes='https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.send';
-const ready=()=>Boolean(E.GMAIL_CLIENT_ID&&E.GMAIL_CLIENT_SECRET&&E.BASE_URL&&E.PANEL_PASSWORD&&E.PANEL_PASSWORD.length>=24);
+const ready=()=>Boolean(E.GMAIL_CLIENT_ID&&E.GMAIL_CLIENT_SECRET&&E.BASE_URL&&E.PANEL_PASSWORD&&E.PANEL_PASSWORD.length>=8);
 function send(res,status,body,type='text/plain; charset=utf-8'){res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','Referrer-Policy':'no-referrer'});res.end(body)}
 async function token(params){const r=await fetch('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({...params,client_id:E.GMAIL_CLIENT_ID,client_secret:E.GMAIL_CLIENT_SECRET}),signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('OAuth failed');return r.json()}
 http.createServer(async(req,res)=>{try{const u=new URL(req.url,'http://localhost');
